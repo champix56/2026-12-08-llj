@@ -36,7 +36,7 @@ body{
 article>*:first-child{
     flex-grow: 1;
 }
-article{
+article, article>*:first-child{
     flex-grow: 1;
     display: flex;
 }

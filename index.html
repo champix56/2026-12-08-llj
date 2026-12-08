@@ -4,137 +4,63 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Formation LLJ &copy; Orsys 2026</title>
+    <link
+      rel="stylesheet"
+      href="/node_modules/bootstrap/dist/css/bootstrap.css"
+    />
     <link rel="stylesheet" href="/css/index.css" />
-    <script src="/js/index.js"></script>
   </head>
   <body>
     <header><span class="meme">Meme</span>.<span class="js">js</span></header>
-    <navbar></navbar>
-    <article>
-      <div id="viewer">
-        <svg
-          width="100%"
-          height="100%"
-          viewBox="0 0 1000 1000"
-          version="1.1"
-          xmlns="http://www.w3.org/2000/svg"
-          xmlns:xlink="http://www.w3.org/1999/xlink"
-        ></svg>
-      </div>
-      <div id="memeForm">
-        <form>
-          <label for="titre"><h1>Titre</h1></label><br /><input
-            name="titre"
-            id="titre"
-            value="React is easy"
-          />
-          <hr />
-          <label for="image"><h2>Image</h2></label><br /><select
-            name="image"
-            id="image"
-          >
-            <option value="1">futurama1.jpg</option>
-            <option value="2">futurama2.png</option>
-            <option value="3">futurama3.png</option>
-            <option value="4">gwenadu.jpg</option>
-          </select>
-          <hr />
-          <label for="text"><h2>texte</h2></label><br /><input
-            name="text"
-            id="text"
-            type="text"
-            value="Le js m'a tué"
-          /><br /><label for="x"><h2 style="display: inline">x :</h2></label
-          ><input
-            class="smallNumber"
-            name="x"
-            id="x"
-            type="number"
-            value="121"
-          /><label for="y"><h2 style="display: inline">y :</h2></label
-          ><input
-            class="smallNumber"
-            name="y"
-            id="y"
-            type="number"
-            value="65"
-          />
-          <hr />
-          <br />
-          <h2>Decorations</h2>
-          <label for="color"><h2 style="display: inline">color :</h2></label
-          ><input
-            name="color"
-            id="color"
-            type="color"
-            value="#FFFFFF"
-          /><br /><label for="fontSize"
-            ><h2 style="display: inline">font-size :</h2></label
-          ><input
-            class="smallNumber"
-            name="fontSize"
-            id="fontSize"
-            type="number"
-            min="0"
-            value="73"
-          />px<br /><label for="fontWeight"
-            ><h2 style="display: inline">font-weight :</h2></label
-          ><input
-            class="smallNumber"
-            name="fontWeight"
-            id="fontWeight"
-            type="number"
-            min="100"
-            step="100"
-            max="900"
-            value="900"
-          /><br /><input
-            name="underine"
-            id="underline"
-            type="checkbox"
-          />&nbsp;<label for="underline"
-            ><h2 style="display: inline">underline</h2></label
-          >&nbsp;
-          <h2 style="display: inline">/</h2>
-          &nbsp;<label for="italic"
-            ><h2 style="display: inline">italic</h2></label
-          >&nbsp;<input name="italic" id="italic" type="checkbox" />
-          <hr />
-          <br /><label for="frameSizeX"
-            ><h2 style="display: inline">frame size X :</h2></label
-          ><input
-            class="smallNumber"
-            name="frameSizeX"
-            id="frameSizeX"
-            type="number"
-            min="0"
-            value="0"
-          />px
-          <label for="frameSizeY"
-            ><h2 style="display: inline">frame size y :</h2></label
-          ><input
-            class="smallNumber"
-            name="frameSizeY"
-            id="frameSizeY"
-            type="number"
-            min="0"
-            value="0"
-          />px<br />
-          <div
-            class="Button"
-            style="display: inline; background-color: red; color: white"
-          >
-            reset
+    <nav class="navbar sm:navbar-expand bg-1 fg-2">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">Navbar</a>
+        <button
+          class="btn-icon navbar-toggler"
+          type="button"
+          data-bs-toggle="drawer"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon" aria-hidden="true"></span>
+        </button>
+        <dialog
+          class="drawer drawer-end"
+          id="navbarNav"
+          aria-labelledby="navbarNavLabel"
+        >
+          <div class="drawer-header">
+            <h5 class="drawer-title" id="navbarNavLabel">Menu</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="drawer"
+              aria-label="Close"
+            ></button>
           </div>
-          <div
-            class="Button"
-            style="display: inline; background-color: green; color: white"
-          >
-            save
+          <div class="drawer-body">
+            <ul class="navbar-nav">
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="#" id="nav-thumbnail">Thumbnail</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#">Features</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#">Pricing</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+              </li>
+            </ul>
           </div>
-        </form>
+        </dialog>
       </div>
-    </article>
+    </nav>
+    <article></article>
     <footer>copyright &copy; 2026 Orsys</footer>
+    <script src="/js/Thumbnail.js"></script>
+    <script src="/js/index.js"></script>
   </body>
 </html>
