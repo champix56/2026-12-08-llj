@@ -35,8 +35,13 @@ body{
 }
 article>*:first-child{
     flex-grow: 1;
+    display: flex;
+    flex-direction: row;
 }
-article, article>*:first-child{
+#viewer{
+    flex-grow: 1;
+}
+article{
     flex-grow: 1;
     display: flex;
 }
