@@ -1,0 +1,24 @@
+{
+  "name": "2026-12-08-llj",
+  "version": "1.0.0",
+  "description": "formation LLJ",
+  "main": "index.js",
+  "scripts": {
+    "start": "lite-server"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/champix56/2026-12-08-llj.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/champix56/2026-12-08-llj/issues"
+  },
+  "homepage": "https://github.com/champix56/2026-12-08-llj#readme",
+  "devDependencies": {
+    "lite-server": "^2.6.1"
+  }
+}
