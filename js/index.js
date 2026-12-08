@@ -1,2 +1,4 @@
-alert("Code bien fonctionnel");
-confirm("Etes vous sure de vouloir utiliser cette daube ?");
+console.log("log");
+console.warn("attention");
+console.error("erreur");
+console.trace("log avec stack");
