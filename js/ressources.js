@@ -13,7 +13,7 @@ export const emptyMeme = {
   frameSizeX: 0,
   frameSizeY: 0,
 };
-let imagesPromise = undefined;
+let imagesPromise ;
 export function getImagesPromise() {
   if (imagesPromise !== undefined) {
     return imagesPromise;
@@ -23,4 +23,20 @@ export function getImagesPromise() {
     );
     return imagesPromise;
   }
+}
+let memesPromise ;
+export function getMemesPromise() {
+  if (memesPromise !== undefined) {
+    return memesPromise;
+  } else {
+    memesPromise= fetch(REST_URL + "/memes").then((response) =>
+      response.json(),
+    );
+    return memesPromise;
+  }
+}
+export const getAllRessources=()=>{
+  const prMeme=getMemesPromise();
+  const prImages=getImagesPromise();
+  return Promise.all([prImages,prMeme]).then(prsContent=>{return {memes:prsContent[1],images:prsContent[0]}})
 }
