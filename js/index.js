@@ -1,7 +1,4 @@
-
-import { loadEditor } from "./Editor.js";
-import {loadThumbnail} from "./Thumbnail.js";
-
+import { ManageRoute } from "./Router.js";
 let aNavsLink = document.querySelectorAll("nav a");
 aNavsLink.forEach(function parcoursElement (element) {
   element.addEventListener("click", function gestionEvenement(evt) {
@@ -11,21 +8,3 @@ aNavsLink.forEach(function parcoursElement (element) {
   });
 });
 
-function ManageRoute() {
-  const path = location.pathname;
-  switch (path) {
-    case '/editor':
-        console.log('chargement /editor' );
-        loadEditor();
-        break;
-    case '/thumbnail':
-        console.log('chargement /thumbnail' );
-        loadThumbnail();
-        break;
-  
-    default:
-        console.log('chargement /' );
-
-        break;
-  }
-}
