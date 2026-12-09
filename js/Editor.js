@@ -1,4 +1,4 @@
-function loadEditor() {
+export function loadEditor() {
     //appel reseau + transformation du resultat en text
   const appelReseau = fetch("/pages/editor.html").then(function (resp) {
     return resp.text();
