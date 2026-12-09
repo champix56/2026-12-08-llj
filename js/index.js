@@ -7,4 +7,3 @@ aNavsLink.forEach(function parcoursElement (element) {
     ManageRoute();
   });
 });
-
