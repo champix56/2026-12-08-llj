@@ -14,6 +14,26 @@ export const emptyMeme = {
   frameSizeX: 0,
   frameSizeY: 0
 }
+let imagesPromise;
 export function getImagesPromise() {
-    return fetch(REST_URL+'/images').then(response=>response.json())
+  if(imagesPromise!==undefined)return imagesPromise;
+  else{
+    imagesPromise = fetch(REST_URL+'/images').then(response=>response.json())
+    return imagesPromise
+  }
+}
+
+let memesPromise;
+export function getMemesPromise(){
+  if(memesPromise)return memesPromise;
+  else{
+    memesPromise= fetch(REST_URL+'/memes').then(r=>r.json())
+    return memesPromise
+  }
+}
+
+export function getAllPromises(){
+  return Promise.all([getImagesPromise(),getMemesPromise()]).then(arr=>{
+    return {memes:arr[1], images:arr[0]}
+  })
 }

@@ -1,4 +1,5 @@
 import { emptyMeme, getImagesPromise } from "./ressources.js";
+//export const routeRegex=/\/editor(\/(?<memeid>\d*))?/
 let currentMeme = { ...emptyMeme };
 export function loadEditor() {
   //appel reseau + transformation du resultat en text
@@ -10,23 +11,27 @@ export function loadEditor() {
     const article = document.querySelector("article");
     article.innerHTML = html;
     fillSelect();
-    document.forms['meme-form'].querySelectorAll('input, select').forEach((input)=>{
-      input.addEventListener('input',(evt)=>{
-        if(evt.target.type==="checkbox"){
+    document.forms["meme-form"]
+      .querySelectorAll("input, select")
+      .forEach((input) => {
+        input.addEventListener("input", (evt) => {
+          if (evt.target.type === "checkbox") {
             //acces par checked
-            currentMeme[evt.target.name]=evt.target.checked
-        }
-        else{
-          //acces par value
-          if(evt.target.name==="image")currentMeme.image=evt.target.value;
-          else currentMeme[evt.target.name]=evt.target.value
-        }
-        renderSvg(currentMeme)
-      })
-    })
+            currentMeme[evt.target.name] = evt.target.checked;
+          } else {
+            //acces par value
+            if (evt.target.name === "image")
+              currentMeme.imageId = Number(evt.target.value);
+            else currentMeme[evt.target.name] = evt.target.value;
+          }
+          renderSvg(currentMeme);
+        });
+      });
   });
 }
-
+/**
+ * remplissage du combobox pour les images
+ */
 function fillSelect() {
   //recuperation du select
   const select = document.forms["meme-form"]["image"];
@@ -50,7 +55,10 @@ function fillSelect() {
     renderSvg(currentMeme);
   });
 }
-
+/**
+ * remplissage des input du formulaire avec les donnees du Meme
+ * @param {object} meme le meme a afficher dans les input du formulaire
+ */
 function fillInputs(meme) {
   const form = document.forms["meme-form"];
   //a chaque champs
@@ -72,14 +80,42 @@ function fillInputs(meme) {
 
 function renderSvg(meme) {
   const svg = document.querySelector("article #viewer svg");
-
+  const imagesPr = getImagesPromise();
   const text = svg.querySelector("text");
+
+  imagesPr.then((images) => {
+    let imageTag = svg.querySelector("image");
+    const img = images.find((imageUnique) => {
+      return imageUnique.id === meme.imageId;
+    });
+    console.log(img);
+    if (imageTag) {
+      imageTag.remove();
+    }
+    if (img) {
+      imageTag = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "image",
+      );
+      imageTag.setAttribute("href", img.url);
+      svg.insertBefore(imageTag, text);
+      svg.setAttribute(
+        "viewBox",
+        `${-meme.frameSizeX} ${-meme.frameSizeY} ${img.w + 2 * meme.frameSizeX} ${img.h + 2 * meme.frameSizeY}`,
+      );
+      // svg.appendChild(imageTag)
+    } else {
+      console.log("selection de aucune image dans la combo");
+      svg.setAttribute("viewBox", `0 0 1000 1000`);
+    }
+  });
+
   text.innerHTML = meme.text;
   text.style.fontWeight = meme.fontWeight;
   text.style.fontSize = meme.fontSize;
   text.setAttribute("x", meme.x);
   text.setAttribute("y", meme.y);
   text.setAttribute("fill", meme.color);
-    text.setAttribute("text-decoration", meme.underline ? "underline" : "none");
+  text.setAttribute("text-decoration", meme.underline ? "underline" : "none");
   text.setAttribute("font-style", meme.italic ? "italic" : "normal");
 }

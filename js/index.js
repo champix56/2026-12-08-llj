@@ -7,3 +7,5 @@ aNavsLink.forEach(function parcoursElement (element) {
     ManageRoute();
   });
 });
+
+document.addEventListener('DOMContentLoaded',ManageRoute)

@@ -40,6 +40,10 @@ article>*:first-child{
 }
 #viewer{
     flex-grow: 1;
+    height:80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 article{
     flex-grow: 1;
@@ -95,4 +99,8 @@ footer {
     right: 0;
     left: 0;
     vertical-align: middle
+}
+#editor svg{
+    border:1px solid black;
+    max-height:100%
 }
