@@ -1,9 +1,9 @@
-import { loadEditor } from "./Editor.js";
+import { loadEditor, routeRegex } from "./Editor.js";
 import { loadThumbnail } from "./Thumbnail.js";
 
 export function ManageRoute() {
   const path = location.pathname;
-  if (path.startsWith("/editor")) 
+  if (routeRegex.exec(path)) 
   {
     console.log("chargement /editor");
     loadEditor();

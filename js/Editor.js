@@ -1,13 +1,34 @@
-import { emptyMeme, getImagesPromise } from "./ressources.js";
-//export const routeRegex=/\/editor(\/(?<memeid>\d*))?/
+import { emptyMeme, getAllPromises, getImagesPromise } from "./ressources.js";
+export const routeRegex=/\/editor(\/(?<memeid>\d*))?/
 let currentMeme = { ...emptyMeme };
 export function loadEditor() {
+
+  const match=routeRegex.exec(location.pathname)
+  let memeid
+  if(match){
+    memeid=Number(match.groups.memeid)
+    console.log(memeid)
+  }
+  else{
+    article.innerHTML='<h1>Erreur chemin invalide</h1>'
+    return ;
+  }
   //appel reseau + transformation du resultat en text
   const appelReseau = fetch("/pages/editor.html").then(function (resp) {
     return resp.text();
   });
   //depuis le resultat transformé , une fois fiini effecture le changement de contenu
-  appelReseau.then(function (html) {
+  //appelReseau.then();
+  Promise.all([appelReseau,getAllPromises()]).then(arr=>{
+    currentMeme=arr[1].memes.find((meme)=>meme.id===memeid)
+    if(undefined===currentMeme){
+      currentMeme={...emptyMeme}
+      if(memeid)history.pushState(undefined,undefined,'/editor')
+    }
+    initEditorHtml(arr[0])
+  })
+}
+function initEditorHtml(html) {
     const article = document.querySelector("article");
     article.innerHTML = html;
     fillSelect();
@@ -27,8 +48,7 @@ export function loadEditor() {
           renderSvg(currentMeme);
         });
       });
-  });
-}
+  }
 /**
  * remplissage du combobox pour les images
  */
