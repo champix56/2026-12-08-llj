@@ -32,16 +32,18 @@ function initEditorHtml(html) {
     const article = document.querySelector("article");
     article.innerHTML = html;
     fillSelect();
+    //declenchement de l'ajout des event de form avec selection du form dans la balise article
+    addFormSubmitEvent(document.querySelector('article form'))
     document.forms["meme-form"]
       .querySelectorAll("input, select")
       .forEach((input) => {
         input.addEventListener("input", (evt) => {
-          if (evt.target.type === "checkbox") {
+          if(evt.target.type === "checkbox") {
             //acces par checked
             currentMeme[evt.target.name] = evt.target.checked;
           } else {
             //acces par value
-            if (evt.target.name === "image")
+            if(evt.target.name === "image")
               currentMeme.imageId = Number(evt.target.value);
             else currentMeme[evt.target.name] = evt.target.value;
           }
@@ -49,6 +51,24 @@ function initEditorHtml(html) {
         });
       });
   }
+/**
+ * ajout des events de gestion de soumission du formulaire
+ * @param {HTMLFormElement} formTag element form pour manipulation des event de soumission 
+ */
+function addFormSubmitEvent(formTag){
+  //ajout de gestion d'event pour le submit
+  formTag.addEventListener('submit',(event)=>{
+    //arret de rechargement de page lors de la soumission (comportement par default)
+    event.preventDefault();
+
+    //grace aux event on input le current est deja a jour sur les derniers changements du formulaire
+    //donc on vas sauvgarder le current
+    const promiseSave=saveMeme(currentMeme)
+    //promiseSave est une promise qui recupere comme charge le meme tel que le serveur a enregistrer
+    //on met a jour le meme courant avec ce que le serveur a renvoyé 
+    promiseSave.then(m=>{currentMeme=m})
+  })
+}
 /**
  * remplissage du combobox pour les images
  */
